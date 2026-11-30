@@ -9,6 +9,9 @@ Aplicacion para administrar una tiendita.
 3. Copia `.env.example` como `.env` y completa la configuracion local de SQL Server.
 4. Ejecuta la aplicacion con `python -m app.main`.
 
+## Activar entorno
+" .\.venv\Scripts\Activate.ps1" .
+
 ## Estructura
 
 - `app/core/`: configuracion de la aplicacion.
