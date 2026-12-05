@@ -1,9 +1,13 @@
+from typing import TYPE_CHECKING
 from datetime import datetime, timezone
 from sqlalchemy import Integer, String, Unicode, Boolean, ForeignKey
 from sqlalchemy.dialects.mssql import DATETIME2
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..engine import Base
 from .business_type import BusinessType
+
+if TYPE_CHECKING:
+    from .business_member import BusinessMember
 
 class Business(Base):
     __tablename__ = "businesses"
@@ -18,3 +22,4 @@ class Business(Base):
     created_at: Mapped[datetime] = mapped_column(DATETIME2, default=lambda: datetime.now(timezone.utc).replace(tzinfo=None), nullable=False) #lambda es una palapra para hacer unciones, es como hacer suma = lambda a, b: a + b, esta funcion entrega el tiempo nuevo a sql cada que lo necesite
     #relacion
     business_type: Mapped[BusinessType] = relationship(back_populates="businesses")
+    members: Mapped[list["BusinessMember"]] = relationship(back_populates="business")
